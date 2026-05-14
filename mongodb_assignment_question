@@ -1,0 +1,82 @@
+MongoDB Assignment
+Part A – Database & Collection
+1.Create a database named CompanyDB. 
+2.Create a collection named employees. 
+
+Part B – Insert Documents
+3.Insert 5 employee documents with fields: 
+oempId 
+oname 
+odepartment 
+osalary 
+ocity 
+oage 
+4.Insert one more employee document into the employees collection. 
+
+Part C – CRUD Operations
+Read Operations
+5.Display all employee documents. 
+6.Display only employee names and salaries. 
+7.Find all employees from Delhi. 
+8.Find employees whose salary is greater than 50000. 
+9.Find employees working in the IT department. 
+10.Find employees whose age is less than 30. 
+Update Operations
+11.Update salary of employee with empId 101. 
+12.Change city of an employee from Mumbai to Bangalore. 
+13.Increase salary by 5000 for all IT employees. 
+14.Add a new field called bonus to all employees. 
+Delete Operations
+15.Delete employee with empId 105. 
+16.Delete all employees from Sales department. 
+17.Delete employees whose salary is less than 40000. 
+Part D – Operators Practice
+Comparison Operators
+18.Find employees whose salary is greater than or equal to 60000. 
+19.Find employees whose age is between 25 and 30. 
+20.Find employees whose salary is not equal to 45000. 
+Logical Operators
+21.Find employees from Delhi AND salary greater than 50000. 
+22.Find employees from Delhi OR Mumbai. 
+23.Find employees who are NOT in HR department. 
+Array & Regex Practice
+24.Find employees whose names start with letter “A”.    
+db.employees.find({
+name: /^A/
+})
+25.Find employees whose names end with letter “n”. 
+26.Find employees whose department contains “IT”. 
+Part E – Sorting & Limiting
+27.Sort employees by salary in ascending order.      To sort in asc order use 1
+28.Sort employees by salary in descending order.    To sort in desc order use -1
+29.Display top 3 highest paid employees. 
+db.employees.find()
+.sort({salary:-1})
+.limit(3)
+30.Skip first 2 employees and display remaining records.    Use skip(2)
+Part F – Aggregation   Check Aggregate Functions in MongoDB Document
+31.Find average salary of employees. 
+32.Find maximum salary. 
+33.Find minimum salary. 
+34.Find total salary department-wise. 
+35.Count number of employees in each department. 
+Part G – Indexing
+ 
+Indexing helps speed up queries like: 
+employees in a specific city 
+sorting by salary within a city
+
+36.Create index on department field.  db.employees.createIndex({ department: 1 })
+37.Create compound index on city and salary.   db.employees.createIndex({ city: 1, salary: -1 })
+This creates a compound index on two fields: 
+city: 1 → ascending order 
+salary: -1 → descending order
+38.Display all indexes of employees collection.   db.employees.getIndexes() 
+Part H – Advanced Queries
+39.Display only unique cities.  db.employees.distinct("city")
+40.Count total employees. 
+41.Find second highest salary employee. 
+42.Rename field city to location. 
+43.Remove the bonus field from all employees. 
+44.Drop employees collection. 
+Drop CompanyDB database.

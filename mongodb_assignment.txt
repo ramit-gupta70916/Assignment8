@@ -1,0 +1,830 @@
+Last login: Thu May 14 12:08:07 on ttys000
+(base) ramitgupta@MacBookAir mongodb-macos-aarch64--8.3.2 % mongosh
+Current Mongosh Log ID:	6a056def251b4a8d5fee6825
+Connecting to:		mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.8.3
+Using MongoDB:		8.2.9
+Using Mongosh:		2.8.3
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-05-14T10:34:52.790+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> use CompanyDB
+switched to db CompanyDB
+CompanyDB> db.createCollection("employees")
+{ ok: 1 }
+CompanyDB> db.employees.insertMany([
+|   { empId: 1, name: "Aman", department: "IT", salary: 50000, city: "Delhi", age: 25 },
+|   { empId: 2, name: "Ravi", department: "HR", salary: 40000, city: "Noida", age: 28 },
+|   { empId: 3, name: "Neha", department: "Finance", salary: 60000, city: "Gurgaon", age: 30 },
+|   { empId: 4, name: "Sita", department: "IT", salary: 55000, city: "Delhi", age: 26 },
+|   { empId: 5, name: "Karan", department: "Sales", salary: 45000, city: "Mumbai", age: 27 }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a056e23251b4a8d5fee6826'),
+    '1': ObjectId('6a056e23251b4a8d5fee6827'),
+    '2': ObjectId('6a056e23251b4a8d5fee6828'),
+    '3': ObjectId('6a056e23251b4a8d5fee6829'),
+    '4': ObjectId('6a056e23251b4a8d5fee682a')
+  }
+}
+CompanyDB> db.employees.insertOne(
+|   { empId: 6, name: "Ajay", department: "Marketing", salary: 48000, city: "Pune", age: 29 }
+| )
+{
+  acknowledged: true,
+  insertedId: ObjectId('6a056e33251b4a8d5fee682b')
+}
+CompanyDB> 
+
+CompanyDB> db.employees.find()
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 50000,
+    city: 'Delhi',
+    age: 25
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6827'),
+    empId: 2,
+    name: 'Ravi',
+    department: 'HR',
+    salary: 40000,
+    city: 'Noida',
+    age: 28
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 55000,
+    city: 'Delhi',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee682a'),
+    empId: 5,
+    name: 'Karan',
+    department: 'Sales',
+    salary: 45000,
+    city: 'Mumbai',
+    age: 27
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29
+  }
+]
+CompanyDB> db.employees.find({}, { name: 1, salary: 1, _id: 0 })
+[
+  { name: 'Aman', salary: 50000 },
+  { name: 'Ravi', salary: 40000 },
+  { name: 'Neha', salary: 60000 },
+  { name: 'Sita', salary: 55000 },
+  { name: 'Karan', salary: 45000 },
+  { name: 'Ajay', salary: 48000 }
+]
+CompanyDB> db.employees.find({ city: "Delhi" })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 50000,
+    city: 'Delhi',
+    age: 25
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 55000,
+    city: 'Delhi',
+    age: 26
+  }
+]
+CompanyDB> db.employees.find({ salary: { $gt: 50000 } })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 55000,
+    city: 'Delhi',
+    age: 26
+  }
+]
+CompanyDB> db.employees.find({ department: "IT" })
+| 
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 50000,
+    city: 'Delhi',
+    age: 25
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 55000,
+    city: 'Delhi',
+    age: 26
+  }
+]
+CompanyDB> db.employees.find({ age: { $lt: 30 } })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 50000,
+    city: 'Delhi',
+    age: 25
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6827'),
+    empId: 2,
+    name: 'Ravi',
+    department: 'HR',
+    salary: 40000,
+    city: 'Noida',
+    age: 28
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 55000,
+    city: 'Delhi',
+    age: 26
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee682a'),
+    empId: 5,
+    name: 'Karan',
+    department: 'Sales',
+    salary: 45000,
+    city: 'Mumbai',
+    age: 27
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29
+  }
+]
+CompanyDB> db.employees.updateOne(
+|   { empId: 1 },
+|   { $set: { salary: 70000 } }
+| )
+| 
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.employees.updateMany(
+|   { city: "Mumbai" },
+|   { $set: { city: "Bangalore" } }
+| )
+| 
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.employees.updateMany(
+|   { department: "IT" },
+|   { $inc: { salary: 5000 } }
+| )
+| 
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+CompanyDB> db.employees.updateMany(
+|   {},
+|   { $set: { bonus: 2000 } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 6,
+  modifiedCount: 6,
+  upsertedCount: 0
+}
+CompanyDB> db.employees.deleteOne({ empId: 5 })
+| 
+{ acknowledged: true, deletedCount: 1 }
+CompanyDB> db.employees.deleteMany({ department: "Sales" })
+{ acknowledged: true, deletedCount: 0 }
+CompanyDB> db.employees.deleteMany({ salary: { $lt: 40000 } })
+{ acknowledged: true, deletedCount: 0 }
+CompanyDB> db.employees.find({ salary: { $gte: 60000 } })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({ age: { $gte: 25, $lte: 30 } })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6827'),
+    empId: 2,
+    name: 'Ravi',
+    department: 'HR',
+    salary: 40000,
+    city: 'Noida',
+    age: 28,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({ salary: { $ne: 45000 } })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6827'),
+    empId: 2,
+    name: 'Ravi',
+    department: 'HR',
+    salary: 40000,
+    city: 'Noida',
+    age: 28,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({
+|   $and: [{ city: "Delhi" }, { salary: { $gt: 50000 } }]
+| })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({
+|   $or: [{ city: "Delhi" }, { city: "Mumbai" }]
+| })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({
+|   department: { $ne: "HR" }
+| })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({ name: /^A/ })
+| 
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({ name: /n$/ })
+| 
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find({ department: /IT/ })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find().sort({ salary: 1 })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6827'),
+    empId: 2,
+    name: 'Ravi',
+    department: 'HR',
+    salary: 40000,
+    city: 'Noida',
+    age: 28,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find().sort({ salary: -1 })
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6827'),
+    empId: 2,
+    name: 'Ravi',
+    department: 'HR',
+    salary: 40000,
+    city: 'Noida',
+    age: 28,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find().sort({ salary: -1 }).limit(3)
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6826'),
+    empId: 1,
+    name: 'Aman',
+    department: 'IT',
+    salary: 75000,
+    city: 'Delhi',
+    age: 25,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.find().skip(2)
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6829'),
+    empId: 4,
+    name: 'Sita',
+    department: 'IT',
+    salary: 60000,
+    city: 'Delhi',
+    age: 26,
+    bonus: 2000
+  },
+  {
+    _id: ObjectId('6a056e33251b4a8d5fee682b'),
+    empId: 6,
+    name: 'Ajay',
+    department: 'Marketing',
+    salary: 48000,
+    city: 'Pune',
+    age: 29,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.aggregate([
+|   { $group: { _id: null, avgSalary: { $avg: "$salary" } } }
+| ])
+[ { _id: null, avgSalary: 56600 } ]
+CompanyDB> db.employees.aggregate([
+|   { $group: { _id: null, maxSalary: { $max: "$salary" } } }
+| ])
+| 
+[ { _id: null, maxSalary: 75000 } ]
+CompanyDB> db.employees.aggregate([
+|   { $group: { _id: null, minSalary: { $min: "$salary" } } }
+| ])
+[ { _id: null, minSalary: 40000 } ]
+CompanyDB> db.employees.aggregate([
+|   { $group: { _id: "$department", totalSalary: { $sum: "$salary" } } }
+| ])
+[
+  { _id: 'Finance', totalSalary: 60000 },
+  { _id: 'IT', totalSalary: 135000 },
+  { _id: 'HR', totalSalary: 40000 },
+  { _id: 'Marketing', totalSalary: 48000 }
+]
+CompanyDB> db.employees.aggregate([
+|   { $group: { _id: "$department", count: { $sum: 1 } } }
+| ])
+[
+  { _id: 'Finance', count: 1 },
+  { _id: 'IT', count: 2 },
+  { _id: 'HR', count: 1 },
+  { _id: 'Marketing', count: 1 }
+]
+CompanyDB> db.employees.createIndex({ department: 1 })
+department_1
+CompanyDB> db.employees.createIndex({ city: 1, salary: -1 })
+city_1_salary_-1
+CompanyDB> db.employees.getIndexes()
+[
+  { v: 2, key: { _id: 1 }, name: '_id_' },
+  { v: 2, key: { department: 1 }, name: 'department_1' },
+  { v: 2, key: { city: 1, salary: -1 }, name: 'city_1_salary_-1' }
+]
+CompanyDB> db.employees.distinct("city")
+| 
+[ 'Delhi', 'Gurgaon', 'Noida', 'Pune' ]
+CompanyDB> db.employees.countDocuments()
+5
+CompanyDB> db.employees.find().sort({ salary: -1 }).skip(1).limit(1)
+[
+  {
+    _id: ObjectId('6a056e23251b4a8d5fee6828'),
+    empId: 3,
+    name: 'Neha',
+    department: 'Finance',
+    salary: 60000,
+    city: 'Gurgaon',
+    age: 30,
+    bonus: 2000
+  }
+]
+CompanyDB> db.employees.updateMany(
+|   {},
+|   { $rename: { "city": "location" } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+CompanyDB> db.employees.updateMany(
+|   {},
+|   { $unset: { bonus: "" } }
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+CompanyDB> db.employees.drop()
+true
+CompanyDB> use CompanyDB
+| db.dropDatabase()
+already on db CompanyDB
+CompanyDB> 
